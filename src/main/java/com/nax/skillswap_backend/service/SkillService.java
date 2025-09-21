@@ -57,6 +57,7 @@ public class SkillService {
                     existingSkill.setName(skillDetails.getName());
                     existingSkill.setCategory(skillDetails.getCategory());
                     existingSkill.setDescription(skillDetails.getDescription());
+
                     existingSkill.setUpdatedAt(LocalDateTime.now());
                     return skillRepository.save(existingSkill);
                 })

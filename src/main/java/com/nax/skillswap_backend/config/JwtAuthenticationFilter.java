@@ -30,12 +30,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
 
         // Skip JWT validation for public or error endpoints
-        return path.equals("/")
+        return  "OPTIONS".equalsIgnoreCase(request.getMethod()) ||
+                path.equals("/")
                 || path.equals("/health")
                 || path.startsWith("/auth")
-                || path.startsWith("/error")
-                || path.startsWith("/users")
-                || path.startsWith("/skills");
+                || path.startsWith("/error");
     }
 
     @Override
@@ -51,23 +50,30 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             jwt = authorizationHeader.substring(7);
             try {
                 username = jwtUtil.extractUsername(jwt);
+                logger.info("JWT Token processed for user: " + username);
             } catch (Exception e) {
-                logger.warn("JWT token is invalid: " + e.getMessage());
+                logger.error("JWT token is invalid: " + e.getMessage());
             }
+        } else {
+            logger.debug("No JWT token found in request headers");
         }
 
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             try {
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);
+                logger.info("User authenticated: " + username);
 
                 if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails, null, userDetails.getAuthorities());
                     authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authToken);
+                    logger.info("Authentication set in SecurityContext for user: " + username);
+                } else {
+                    logger.warn("Token validation failed for user: " + username);
                 }
             } catch (Exception e) {
-                logger.warn("Error processing JWT token: " + e.getMessage());
+                logger.error("Error processing JWT token: " + e.getMessage(), e);
             }
         }
 

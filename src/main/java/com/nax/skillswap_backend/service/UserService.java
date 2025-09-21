@@ -1,16 +1,16 @@
 package com.nax.skillswap_backend.service;
 
+import com.nax.skillswap_backend.dto.UserProfileDto;
 import com.nax.skillswap_backend.exception.BadRequestException;
 import com.nax.skillswap_backend.exception.ResourceNotFoundException;
 import com.nax.skillswap_backend.model.Skill;
 import com.nax.skillswap_backend.model.User;
 import com.nax.skillswap_backend.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 
 @Service
@@ -79,16 +79,22 @@ public class UserService {
     }
 
     @Transactional
-    public User updateUser(Long id, User userDetails) {
+    public User updateUser(Long id, UserProfileDto userProfileDto) {
         User user = getUserById(id);
 
-        // Update fields
-        user.setUsername(userDetails.getUsername());
-        user.setEmail(userDetails.getEmail());
-        user.setBio(userDetails.getBio());
+        if(userProfileDto.getUsername() != null) {
+            user.setUsername(userProfileDto.getUsername());
+        }
+        if(userProfileDto.getEmail() != null && !userProfileDto.getEmail().trim().isEmpty()) {
+            user.setEmail(userProfileDto.getEmail());
+        }
+        if(userProfileDto.getBio() != null) {
+            user.setBio(userProfileDto.getBio());
+        }
+
         user.setUpdatedAt(LocalDateTime.now());
 
-        return saveUser(user);
+        return userRepository.save(user);
     }
 
     @Transactional(readOnly = true)

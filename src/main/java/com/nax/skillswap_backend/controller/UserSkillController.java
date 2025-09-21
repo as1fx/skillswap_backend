@@ -23,7 +23,7 @@ public class UserSkillController {
         this.userSkillService = userSkillService;
     }
 
-    @GetMapping("/users/{userId}/skills")
+    @GetMapping("/users/{userId}/skills/details")
     public ResponseEntity<ApiResponse<Set<Skill>>> getUserSkills(@PathVariable Long userId) {
         try {
             Set<Skill> skillsData = userSkillService.getUserSkills(userId);

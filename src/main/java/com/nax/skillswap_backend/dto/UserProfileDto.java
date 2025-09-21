@@ -4,106 +4,27 @@ import java.time.LocalDateTime;
 import java.util.Set;
 
 import com.nax.skillswap_backend.model.Skill;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
 
 public class UserProfileDto {
-    private Long id;
+
+    @Size(min = 3, max = 50, message = "Username should be between 3 and 50 characters")
     private String username;
+
+    @Email(message = "Emil should be valid")
     private String email;
+
+    @Size(max = 500, message = "Bio should not exceed 500 characters")
     private String bio;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private Set<Skill> skills;
-    private Set<Skill> offeredSkills;
-    private Set<Skill> desiredSkills;
 
-    // Default constructor
-    public UserProfileDto() {}
+//    private LocalDateTime createdAt;
+//    private LocalDateTime updatedAt;
+//    private Set<SkillDto> skills;
+//    private Set<SkillDto> offeredSkills;
+//    private Set<SkillDto> desiredSkills;
 
-    // Constructor with all fields
-    public UserProfileDto(Long id, String username, String email, String bio, 
-                         LocalDateTime createdAt, LocalDateTime updatedAt,
-                         Set<Skill> skills, Set<Skill> offeredSkills, Set<Skill> desiredSkills) {
-        this.id = id;
-        this.username = username;
-        this.email = email;
-        this.bio = bio;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
-        this.skills = skills;
-        this.offeredSkills = offeredSkills;
-        this.desiredSkills = desiredSkills;
-    }
-
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
-    public Set<Skill> getSkills() {
-        return skills;
-    }
-
-    public void setSkills(Set<Skill> skills) {
-        this.skills = skills;
-    }
-
-    public Set<Skill> getOfferedSkills() {
-        return offeredSkills;
-    }
-
-    public void setOfferedSkills(Set<Skill> offeredSkills) {
-        this.offeredSkills = offeredSkills;
-    }
-
-    public Set<Skill> getDesiredSkills() {
-        return desiredSkills;
-    }
-
-    public void setDesiredSkills(Set<Skill> desiredSkills) {
-        this.desiredSkills = desiredSkills;
-    }
 }
